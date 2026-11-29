@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV Builder — ফর্ম পূরণ করুন</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <h1>📄 CV Builder</h1>
+    <p>নিচের ফর্মটি পূরণ করুন — যা খালি রাখবেন তা CV-তে দেখাবে না।</p>
+  </header>
+
+  <form action="{{ url_for('index') }}" method="POST" enctype="multipart/form-data" class="cv-form">
+
+    <!-- Personal Info -->
+    <section class="card">
+      <h2>👤 ব্যক্তিগত তথ্য</h2>
+      <div class="grid">
+        <label>নাম *<input type="text" name="name" placeholder="MD SAKIR ANSARY" required /></label>
+        <label>মোবাইল<input type="tel" name="mobile" placeholder="9382976422 / 7208403371" /></label>
+        <label>ইমেইল<input type="email" name="email" placeholder="example@gmail.com" /></label>
+        <label>ঠিকানা<input type="text" name="address" placeholder="Vill.-Dhabani, P.O.-Palma Penchara, P.S.-Kenda, Dist.-Purulia, W.B." /></label>
+        <label>PIN<input type="text" name="pin" placeholder="723102" /></label>
+        <label>জন্ম তারিখ<input type="text" name="dob" placeholder="01/02/1996" /></label>
+        <label>লিঙ্গ
+          <select name="gender">
+            <option value="">-- নির্বাচন --</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </label>
+        <label>জাতীয়তা<input type="text" name="nationality" placeholder="Indian" /></label>
+        <label>বৈবাহিক অবস্থা<input type="text" name="marital" placeholder="Married" /></label>
+        <label>বিভাগ<input type="text" name="category" placeholder="OBC-A / SC / ST / General" /></label>
+        <label>ধর্ম<input type="text" name="religion" placeholder="Muslim" /></label>
+        <label>রক্তের গ্রুপ<input type="text" name="blood" placeholder="B+" /></label>
+      </div>
+    </section>
+
+    <!-- Family & ID -->
+    <section class="card">
+      <h2>👨‍👩‍👧 পারিবারিক ও পরিচয়</h2>
+      <div class="grid">
+        <label>পিতার নাম<input type="text" name="father" placeholder="Sukuruddin Ansary" /></label>
+        <label>মাতার নাম<input type="text" name="mother" placeholder="Taifura Bibi" /></label>
+        <label>স্বামী/স্ত্রীর নাম<input type="text" name="husband" placeholder="(ঐচ্ছিক)" /></label>
+        <label>আধার নং<input type="text" name="aadhaar" placeholder="XXXX XXXX XXXX" /></label>
+        <label>PAN নং<input type="text" name="pan" placeholder="ABCDE1234F" /></label>
+        <label>Voter ID<input type="text" name="voter" placeholder="XXXXXXX" /></label>
+        <label>ভাষা<input type="text" name="languages" placeholder="Bengali, English, Hindi" /></label>
+      </div>
+    </section>
+
+    <!-- Photo -->
+    <section class="card">
+      <h2>📷 ছবি আপলোড</h2>
+      <label class="file-label">
+        <input type="file" name="photo" accept="image/*" />
+        <span>📁 ছবি নির্বাচন করুন (ঐচ্ছিক)</span>
+      </label>
+    </section>
+
+    <!-- Objective -->
+    <section class="card">
+      <h2>🎯 ক্যারিয়ার অবজেক্টিভ</h2>
+      <textarea name="objective" rows="4" placeholder="খালি রাখলে ডিফল্ট লেখা আসবে।"></textarea>
+    </section>
+
+    <!-- Education -->
+    <section class="card">
+      <h2>🎓 শিক্ষাগত যোগ্যতা</h2>
+      <div id="education-list">
+        <div class="row-group edu-row">
+          <input type="text" name="exam[]" placeholder="পরীক্ষা (যেমন Madhyamik)" />
+          <input type="text" name="year[]" placeholder="সাল" />
+          <input type="text" name="board[]" placeholder="Board / University" />
+          <input type="text" name="percent[]" placeholder="%" />
+        </div>
+      </div>
+      <button type="button" class="btn-add" onclick="addEduRow()">➕ আরও যোগ করুন</button>
+    </section>
+
+    <!-- Extra Qualification -->
+    <section class="card">
+      <h2>📜 অতিরিক্ত যোগ্যতা (Extra Qualification)</h2>
+      <div id="extra-list">
+        <div class="row-group"><input type="text" name="extra[]" placeholder="যেমন: Diploma in Computer Application (DCA), one year" /></div>
+      </div>
+      <button type="button" class="btn-add" onclick="addExtraRow()">➕ আরও যোগ করুন</button>
+    </section>
+
+    <!-- Experience -->
+    <section class="card">
+      <h2>💼 অভিজ্ঞতা (Work Experience)</h2>
+      <div id="experience-list">
+        <div class="row-group exp-row">
+          <input type="text" name="exp_org[]" placeholder="প্রতিষ্ঠান (যেমন Quest Corp Limited)" />
+          <input type="text" name="exp_role[]" placeholder="পদ / বিবরণ" />
+          <input type="text" name="exp_year[]" placeholder="সময়কাল (যেমন 27 Oct 2021 – Still now)" />
+        </div>
+      </div>
+      <button type="button" class="btn-add" onclick="addExpRow()">➕ আরও যোগ করুন</button>
+    </section>
+
+    <!-- Strengths -->
+    <section class="card">
+      <h2>💪 শক্তি / দক্ষতা</h2>
+      <div id="strength-list">
+        <div class="row-group"><input type="text" name="strength[]" placeholder="Eager to learn new things." /></div>
+      </div>
+      <button type="button" class="btn-add" onclick="addStrengthRow()">➕ আরও যোগ করুন</button>
+    </section>
+
+    <button type="submit" class="btn-submit">✅ CV তৈরি করুন</button>
+  </form>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
