@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{ d.name or 'CV' }} — Curriculum Vitae</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='cv.css') }}" />
+</head>
+<body>
+<div class="cv-page">
+
+  <!-- TITLE -->
+  <div class="cv-title">CURRICULUM VITAE</div>
+
+  <!-- HEADER -->
+  <div class="header-row">
+    <div class="header-left">
+      <h1 class="cv-name">{{ d.name or 'YOUR NAME' }}</h1>
+
+      <div class="contact-head">CONTACT INFORMATION</div>
+      <table class="contact-table">
+        {% if d.mobile %}<tr><td class="lbl">Mobile</td><td class="colon">:</td><td>{{ d.mobile }}</td></tr>{% endif %}
+        {% if d.email %}<tr><td class="lbl">Email</td><td class="colon">:</td><td>{{ d.email }}</td></tr>{% endif %}
+        {% if d.address %}
+        <tr>
+          <td class="lbl">Address</td><td class="colon">:</td>
+          <td>{{ d.address }}{% if d.pin %}<br>PIN : {{ d.pin }}{% endif %}</td>
+        </tr>
+        {% elif d.pin %}
+        <tr><td class="lbl">PIN</td><td class="colon">:</td><td>{{ d.pin }}</td></tr>
+        {% endif %}
+      </table>
+    </div>
+
+    {% if d.photo %}
+    <div class="header-right">
+      <img src="{{ url_for('static', filename=d.photo) }}" alt="Photo" class="cv-photo" />
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- PERSONAL DETAILS : 2 COLUMNS (Using Table for 100% Accuracy) -->
+  {% set pd_list = [] %}
+  {% if d.father %}{% set _ = pd_list.append(("Father's Name", d.father)) %}{% endif %}
+  {% if d.mother %}{% set _ = pd_list.append(("Mother's Name", d.mother)) %}{% endif %}
+  {% if d.dob %}{% set _ = pd_list.append(("Date of Birth", d.dob)) %}{% endif %}
+  {% set _ = pd_list.append(("Nationality", d.nationality or "Indian")) %}
+  {% if d.marital %}{% set _ = pd_list.append(("Marital Status", d.marital)) %}{% endif %}
+  {% if d.category %}{% set _ = pd_list.append(("Category", d.category)) %}{% endif %}
+  {% if d.religion %}{% set _ = pd_list.append(("Religion", d.religion)) %}{% endif %}
+  {% if d.gender %}{% set _ = pd_list.append(("Gender", d.gender)) %}{% endif %}
+  {% if d.blood %}{% set _ = pd_list.append(("Blood Group", d.blood)) %}{% endif %}
+  {% if d.aadhaar %}{% set _ = pd_list.append(("Aadhaar No.", d.aadhaar)) %}{% endif %}
+  {% if d.pan %}{% set _ = pd_list.append(("PAN No.", d.pan)) %}{% endif %}
+  {% if d.voter %}{% set _ = pd_list.append(("Voter ID No.", d.voter)) %}{% endif %}
+  {% if d.husband %}{% set _ = pd_list.append(("Husband's Name", d.husband)) %}{% endif %}
+  {% if d.languages %}{% set _ = pd_list.append(("Languages Known", d.languages)) %}{% endif %}
+
+  {% if pd_list %}
+  <section class="cv-section">
+    <h2 class="section-title">PERSONAL DETAILS</h2>
+    <table class="details-table">
+      {% for i in range(0, pd_list|length, 2) %}
+      <tr>
+        <!-- বাম কলাম -->
+        <td class="d-label">{{ pd_list[i][0] }}</td>
+        <td class="d-colon">:</td>
+        <td class="d-value">{{ pd_list[i][1] }}</td>
+        
+        <!-- ডান কলাম -->
+        {% if i + 1 < pd_list|length %}
+        <td class="d-label right-side">{{ pd_list[i+1][0] }}</td>
+        <td class="d-colon">:</td>
+        <td class="d-value">{{ pd_list[i+1][1] }}</td>
+        {% else %}
+        <!-- ডেটা বিজোড় হলে ৩টি ফাঁকা ঘর থাকবে যাতে টেবিল ভেঙে না যায় -->
+        <td></td><td></td><td></td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+  {% endif %}
+
+  <!-- CAREER OBJECTIVE -->
+  <section class="cv-section">
+    <h2 class="section-title">CAREER OBJECTIVE</h2>
+    <p class="obj-text">
+      {{ d.objective if d.objective else "To become a good professional without losing humanity in professional life. To achieve the highest level of success, I will continuously improve my capabilities by setting goals and working hard." }}
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  {% if d.education %}
+  <section class="cv-section">
+    <h2 class="section-title">EDUCATIONAL QUALIFICATION</h2>
+    <table class="edu-table">
+      <thead>
+        <tr>
+          <th>Sl. No.</th>
+          <th>Examination / Qualification</th>
+          <th>Year</th>
+          <th>Board / University</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in d.education %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ row.exam }}</td>
+          <td>{{ row.year }}</td>
+          <td>{{ row.board }}</td>
+          <td>{{ row.percent }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  <!-- EXTRA QUALIFICATION -->
+  {% if d.extra %}
+  <section class="cv-section">
+    <h2 class="section-title">EXTRA QUALIFICATION</h2>
+    <ol class="extra-list">
+      {% for e in d.extra %}<li>{{ e }}</li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <!-- WORK EXPERIENCE -->
+  {% if d.experience %}
+  <section class="cv-section">
+    <h2 class="section-title">WORK EXPERIENCE</h2>
+    <ul class="exp-list">
+      {% for row in d.experience %}
+      <li>
+        {% if row.org %}<strong>{{ row.org }}</strong>{% endif %}
+        {% if row.role %} {{ row.role }}{% endif %}
+        {% if row.year %} ({{ row.year }}){% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <!-- STRENGTHS -->
+  {% if d.strengths %}
+  <section class="cv-section">
+    <h2 class="section-title">STRENGTHS</h2>
+    <ol class="strength-list">
+      {% for s in d.strengths %}<li>{{ s }}</li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <!-- DECLARATION -->
+  <section class="cv-section">
+    <h2 class="section-title">DECLARATION</h2>
+    <p class="obj-text">I hereby declare that the information stated above is true and correct to the best of my knowledge and belief.</p>
+    <div class="sign-row">
+      <div>
+        <strong>Date :</strong> ______________<br><br>
+        <strong>Place :</strong> ______________
+      </div>
+      <div class="sign-right"><strong>Signature</strong></div>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <div class="cv-actions no-print">
+    <a href="{{ url_for('index') }}" class="btn-back">✏️ তথ্য সম্পাদনা করুন</a>
+    <button onclick="window.print()" class="btn-print">🖨️ PDF / Print করুন</button>
+  </div>
+
+</div>
+
+ <!-- ===== AUTO SPACE ADJUST (Fixed Top Gap) ===== -->
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const page = document.querySelector('.cv-page');
+  const A4_HEIGHT_PX = 297 * 3.7795; // 1122px
+  
+  // শুরুতে Title এর জন্য ১ সেমি (প্রায় 38px) জায়গা ফিক্স করে রাখা হলো
+  page.style.paddingTop = '1.5cm'; 
+  page.style.paddingBottom = '10mm';
+  
+  const contentH = page.scrollHeight;
+  const freeSpace = A4_HEIGHT_PX - contentH;
+
+  // যদি পেজে অনেক খালি জায়গা থাকে, তবে শুধু নিচের দিকের প্যাডিং বাড়াবে, উপরের দিকের নয়
+  if (freeSpace > 50) {
+    const extra = Math.min(freeSpace * 0.6, 260);
+    page.style.paddingBottom = `calc(10mm + ${extra}px)`;
+  } 
+  // যদি ডেটা অনেক বেশি হয়, তবে ফন্ট ও লাইন স্পেস কমিয়ে এক পেজে আনার চেষ্টা করবে
+  else if (freeSpace < 0) {
+    page.style.paddingBottom = '10px';
+    page.style.lineHeight = '1.3';
+    page.style.fontSize = '12.5px';
+  }
+});
+</script>
+</body>
+</html>
