@@ -1,0 +1,250 @@
+/* ===============================
+   CV BUILDER — cv.css
+   =============================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+  background: #e8edf3;
+  padding: 10px;
+  color: #111;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* ===== A4 PAGE (Title ১ সেমি নিচে আনার জন্য padding-top: 1cm) ===== */
+.cv-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 1cm 14mm 10mm 14mm; /* উপরে ১ সেমি, ডানে-বামে ১৪ মিমি */
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+/* ===== TITLE ===== */
+.cv-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #17365D;
+  text-decoration: underline;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* ===== HEADER ===== */
+.header-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.header-left { flex: 1; }
+
+.cv-name {
+  font-size: 20px;
+  color: #17365D;
+  margin-bottom: 6px;
+  letter-spacing: 0.4px;
+}
+
+.contact-head {
+  font-weight: bold;
+  color: #17365D;
+  font-size: 13.5px;
+  margin: 6px 0 3px;
+}
+
+.contact-table {
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contact-table td { padding: 1px 5px 1px 0; vertical-align: top; }
+.contact-table .lbl { font-weight: 600; width: 62px; }
+.contact-table .colon { width: 8px; text-align: center; }
+
+.cv-photo {
+  width: 85px;
+  height: 105px;
+  object-fit: cover;
+  border: 1.5px solid #4472A8;
+  border-radius: 3px;
+  display: block;
+}
+
+/* ===== SECTIONS ===== */
+.cv-section { margin-top: 12px; }
+
+.section-title {
+  font-size: 14.5px;
+  font-weight: bold;
+  color: #17365D;
+  border-bottom: 1.2px solid #4472A8;
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.obj-text {
+  font-size: 13.5px;
+  text-align: justify;
+  line-height: 1.55;
+}
+
+/* ===== PERSONAL DETAILS : 2 COLUMNS TABLE ===== */
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.details-table td {
+  padding: 2px 4px 2px 0;
+  vertical-align: top;
+}
+
+.details-table .d-label {
+  font-weight: 600;
+  white-space: nowrap; 
+  width: 18%;          
+}
+
+.details-table .right-side {
+  padding-left: 30px;  
+}
+
+.details-table .d-colon {
+  width: 2%;
+  text-align: center;
+}
+
+.details-table .d-value {
+  width: 30%;
+  word-break: break-word;
+}
+
+/* ===== EDUCATION TABLE ===== */
+.edu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.edu-table th, .edu-table td {
+  border: 1px solid #888;
+  padding: 5px 6px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.edu-table th {
+  background: #f1f4f8;
+  color: #17365D;
+  font-weight: 700;
+}
+
+.edu-table td:nth-child(2) { text-align: left; }
+
+/* ===== LISTS ===== */
+.exp-list, .strength-list, .extra-list {
+  padding-left: 22px;
+  font-size: 13.5px;
+}
+
+.exp-list li, .strength-list li, .extra-list li {
+  margin-bottom: 4px;
+  line-height: 1.55;
+}
+
+/* ===== SIGN ===== */
+.sign-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-size: 13.5px;
+}
+
+.sign-right { align-self: flex-end; text-align: center; }
+
+/* ===== ACTIONS ===== */
+.cv-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed #b9c6d6;
+}
+
+.btn-back, .btn-print {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-back { background: #eef4fb; color: #17365D; border: 1px solid #4472A8; }
+.btn-print { background: #17365D; color: #fff; }
+
+/* ===== MOBILE (স্ক্রিনে দেখার সময়) ===== */
+@media screen and (max-width: 800px) {
+  body { padding: 6px; font-size: 13px; }
+  .cv-page { width: 100%; min-height: auto; padding: 16px 14px; }
+  .cv-title { font-size: 19px; }
+  .cv-name { font-size: 17px; }
+  .cv-actions { flex-direction: column; }
+
+  /* মোবাইলে ১ কলাম */
+  .details-table, .details-table tbody, .details-table tr, .details-table td {
+    display: block;
+    width: 100%;
+  }
+  .details-table .right-side { padding-left: 0; margin-top: 4px; }
+  .details-table tr { margin-bottom: 6px; }
+  .details-table .d-colon { display: none; }
+  .details-table .d-label::after { content: " :"; }
+  
+  .edu-table { font-size: 12px; }
+  .edu-table th, .edu-table td { padding: 4px 3px; }
+  .cv-photo { width: 75px; height: 92px; }
+}
+
+/* ===== PRINT (PDF ডাউনলোডের সময় ১০০% ২ কলাম) ===== */
+@media print {
+  body { background: #fff; padding: 0; margin: 0; }
+
+  .cv-page {
+    box-shadow: none;
+    border-radius: 0;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 1cm 14mm 10mm 14mm; /* ১ সেমি উপরে */
+    margin: 0;
+  }
+
+  .no-print { display: none !important; }
+
+  /* প্রিন্টের সময় যেনো মোবাইলের ১ কলাম ভিউ না ধরে */
+  .details-table { display: table !important; }
+  .details-table tbody { display: table-row-group !important; }
+  .details-table tr { display: table-row !important; }
+  .details-table td { display: table-cell !important; width: auto !important; margin-bottom: 0 !important; }
+  .details-table .right-side { padding-left: 30px !important; }
+  .details-table .d-colon { display: table-cell !important; }
+  .details-table .d-label::after { content: "" !important; }
+
+  @page { size: A4; margin: 0; }
+}
